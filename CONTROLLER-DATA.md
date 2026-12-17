@@ -100,8 +100,11 @@ The record contains zero, one, or two active contacts. Each contact has:
 - three padding bytes.
 
 Clamp count to two before iterating. Use contact IDs, not array position
-alone, to track begin/move/end transitions. The coordinate range has not been
-measured here; establish it on the target controller before normalizing.
+alone, to track begin/move/end transitions. For a DualSense,
+`scePadGetControllerInformation` reports a 1920×1080 touchpad at 44.86 pixels
+per millimetre ([Controller status](CONTROLLER-STATUS.md#controller-information)).
+The contact coordinates have not been measured against that range here;
+confirm it on the target controller before normalizing.
 
 The touch-pad physical click is a separate digital button bit.
 

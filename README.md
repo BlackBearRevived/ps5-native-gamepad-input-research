@@ -29,6 +29,9 @@ report parser, or controller pairing code.
 | Keyboard queue and 96-byte record | Device-tested with timestamped HID key transitions |
 | Mouse queue and 40-byte record | Device-tested with motion, clicks, wheel, and tilt |
 | Keyboard/mouse hot-plug | Device-tested with retained handles across receiver removal and reconnection |
+| HID device id and 168-byte device record | Device-tested in an application |
+| Cable state | Device-tested in an application (device record) |
+| Battery level and charge state | Device-tested from a payload only; not available to applications |
 | CI | Builds strict C++20 examples and runs host-side checks |
 
 Platform interfaces can change. Re-run the layout checks and device tests
@@ -51,6 +54,7 @@ before assuming compatibility with another system-software version.
 | Physical index discovery | Open every accepted index and keep successful handles for hot-plug |
 | Inactive index | A neutral record can be returned; process exactly the returned count |
 | Hot-plug behavior | Existing handles reported removal and resumed input after reconnection; no reopen was needed |
+| Battery level | Not readable from an application (`EPERM`); a payload reads it from `/dev/hid` |
 
 ## Recommended input path
 
@@ -87,6 +91,9 @@ per handle and iteration.
 
 See [Controller data format](CONTROLLER-DATA.md) for offsets, button values,
 coordinate handling, timestamps, and connection rules.
+
+For battery, cable state, the HID device id and the device record, see
+[Controller status](CONTROLLER-STATUS.md).
 
 Physical keyboards and mice use separate queues. See
 [Native keyboard and mouse input](KEYBOARD-MOUSE.md) for their layouts,
@@ -161,6 +168,7 @@ intercepted records, and close the handle during shutdown.
 | --- | --- |
 | [Usage and lifecycle](USAGE.md) | Imports, signed-in user, open/read/close, polling models, and errors |
 | [Controller data format](CONTROLLER-DATA.md) | 120-byte layout, buttons, axes, touch, motion, timing, and connection state |
+| [Controller status](CONTROLLER-STATUS.md) | Battery, cable state, device ids, the device record, and what needs a payload |
 | [Native keyboard and mouse input](KEYBOARD-MOUSE.md) | Keyboard/mouse lifecycle, records, batching, HID usages, relative axes, and idle rules |
 | [Validation](VALIDATION.md) | Working applications, aggregate device evidence, and acceptance matrix |
 | [Production integration](PRODUCTION-INTEGRATION.md) | Batched streaming telemetry, protocol lifecycle, local chords, mouse mode, and latency diagnosis |
@@ -189,6 +197,7 @@ exercised with a DualSense.
 README.md                       Overview and application guidance
 USAGE.md                        Initialization, polling, shutdown, and errors
 CONTROLLER-DATA.md              Gamepad record layout
+CONTROLLER-STATUS.md            Battery, cable state, and device information
 KEYBOARD-MOUSE.md               Keyboard and mouse records and lifecycle
 VALIDATION.md                   Device evidence and acceptance matrix
 PRODUCTION-INTEGRATION.md       Production batching, multiplexing, and telemetry lessons

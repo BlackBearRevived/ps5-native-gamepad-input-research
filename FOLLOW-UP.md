@@ -65,5 +65,13 @@ Adapt the existing native pad probe to:
 
 ## Gamepad
 
-- Touch contacts and coordinate range with a dedicated physical test.
+- Touch contacts with a dedicated physical test, checking that coordinates
+  span the reported 1920×1080 range.
 - Motion units and coordinate convention with a dedicated physical test.
+
+## Controller status
+
+- The battery charge state reported at 100%.
+- Whether the battery level moves in 10-point steps.
+- The `/dev/hid` requests with a DualSense Edge and with a USB-only
+  connection.
